@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora de Retorno - Farmácia</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background-color: #f0f2f5; display: flex; justify-content: center; padding-top: 20px; }
+        .card { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 450px; }
+        h2 { color: #2c3e50; text-align: center; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+        label { display: block; margin: 15px 0 5px; font-weight: bold; color: #444; }
+        input { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 8px; box-sizing: border-box; font-size: 16px; }
+        button { width: 100%; padding: 15px; background-color: #3498db; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 18px; margin-top: 20px; font-weight: bold; }
+        .resultado { margin-top: 25px; padding: 20px; background-color: #e8f4fd; border-radius: 10px; border-left: 8px solid #3498db; }
+        .data-texto { font-size: 28px; font-weight: bold; color: #2c3e50; display: block; margin: 5px 0; }
+        .alerta { background-color: #ffebee; color: #c62828; padding: 10px; border-radius: 5px; margin-top: 10px; font-weight: bold; display: block; border: 1px solid #ef9a9a; }
+        hr { border: 0; border-top: 1px solid #d1d1d1; margin: 15px 0; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>📊 Cálculo de Retorno</h2>
+        <form method="POST">
+            <label>Quantidade total entregue:</label>
+            <input type="number" name="total_entregue" placeholder="Ex: 180" required>
+            
+            <label>Quantidade tomada por dia:</label>
+            <input type="number" name="qtd_dia" placeholder="Ex: 6" required>
+            
+            <button type="submit">Calcular Data de Retorno</button>
+        </form>
+
+        {% if resultado %}
+        <div class="resultado">
+            <p>O remédio vai durar: <strong>{{ resultado.dias }} dias</strong></p>
+            <hr>
+            <p><strong>PRÓXIMO RETORNO EM:</strong></p>
+            <span class="data-texto">{{ resultado.data }}</span>
+            <span style="font-size: 18px;">({{ resultado.dia_semana }})</span>
+
+            {% if resultado.feriado %}
+                <span class="alerta">⚠️ ATENÇÃO: Feriado Nacional ({{ resultado.feriado }})</span>
+            {% endif %}
+
+            {% if resultado.dia_semana == "Sábado" or resultado.dia_semana == "Domingo" %}
+                <span class="alerta">⚠️ ATENÇÃO: Cai no Final de Semana!</span>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
